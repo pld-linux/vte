@@ -54,15 +54,15 @@ BuildRequires:	tar >= 1:1.22
 BuildRequires:	vala >= 2:0.24
 BuildRequires:	xz
 BuildRequires:	zlib-devel
-Requires:	fribidi >= 1.0.0
-Requires:	glib2 >= 1:2.72.0
-Requires:	gnutls >= 3.2.7
-Requires:	gtk+3 >= 3.24.0
-Requires:	libicu >= 4.8
-Requires:	lz4 >= 1.9
-Requires:	pango >= 1:1.22.0
-Requires:	simdutf >= 6.2.0
-%{?with_systemd:Requires:	systemd-libs >= 1:220}
+Requires:	fribidi%{?_isa} >= 1.0.0
+Requires:	glib2%{?_isa} >= 1:2.72.0
+Requires:	gnutls%{?_isa} >= 3.2.7
+Requires:	gtk+3%{?_isa} >= 3.24.0
+Requires:	libicu%{?_isa} >= 4.8
+Requires:	lz4%{?_isa} >= 1.9
+Requires:	pango%{?_isa} >= 1:1.22.0
+Requires:	simdutf%{?_isa} >= 6.2.0
+%{?with_systemd:Requires:	systemd-libs%{?_isa} >= 1:220}
 Obsoletes:	vte-common < 0.42.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -79,10 +79,10 @@ Summary:	Header files for VTE for GTK+ 3
 Summary(pl.UTF-8):	Pliki nagłówkowe VTE dla GTK+ 3
 License:	LGPL v3+
 Group:		X11/Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.72.0
-Requires:	gtk+3-devel >= 3.24.0
-Requires:	pango-devel >= 1:1.22.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.72.0
+Requires:	gtk+3-devel%{?_isa} >= 3.24.0
+Requires:	pango-devel%{?_isa} >= 1:1.22.0
 Conflicts:	gnome-libs-devel < 1.4.1.2
 
 %description devel
@@ -97,7 +97,7 @@ Summary:	VTE catalog file for Glade
 Summary(pl.UTF-8):	Plik katalogu VTE dla Glade
 Group:		X11/Development/Libraries
 Requires:	%{name}-devel = %{version}-%{release}
-Requires:	glade >= 3
+BuildArch:	noarch
 
 %description glade
 VTE catalog file for Glade.
@@ -136,15 +136,15 @@ Dokumentacja API VTE (wersja dla GTK+ 3).
 Summary:	VTE terminal widget library (GTK 4 version)
 Summary(pl.UTF-8):	Biblioteka z kontrolką terminala VTE (wersja dla GTK 4)
 Group:		Libraries
-Requires:	fribidi >= 1.0.0
-Requires:	glib2 >= 1:2.72.0
-Requires:	gnutls >= 3.2.7
-Requires:	gtk4 >= 4.14.0
-Requires:	libicu >= 4.8
-Requires:	pango >= 1:1.22.0
-%{?with_systemd:Requires:	systemd-libs >= 1:220}
+Requires:	fribidi%{?_isa} >= 1.0.0
+Requires:	glib2%{?_isa} >= 1:2.72.0
+Requires:	gnutls%{?_isa} >= 3.2.7
+Requires:	gtk4%{?_isa} >= 4.14.0
+Requires:	libicu%{?_isa} >= 4.8
+Requires:	pango%{?_isa} >= 1:1.22.0
+%{?with_systemd:Requires:	systemd-libs%{?_isa} >= 1:220}
 # for common files
-Suggests:	%{name} = %{version}-%{release}
+Suggests:	%{name}%{?_isa} = %{version}-%{release}
 
 %description gtk4
 The vte package contains a terminal widget for GTK 4.x. It's used by
@@ -159,10 +159,10 @@ Summary:	Header files for VTE for GTK 4
 Summary(pl.UTF-8):	Pliki nagłówkowe VTE dla GTK 4
 License:	LGPL v3+
 Group:		X11/Development/Libraries
-Requires:	%{name}-gtk4 = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.72.0
-Requires:	gtk4-devel >= 4.14.0
-Requires:	pango-devel >= 1:1.22.0
+Requires:	%{name}-gtk4%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.72.0
+Requires:	gtk4-devel%{?_isa} >= 4.14.0
+Requires:	pango-devel%{?_isa} >= 1:1.22.0
 
 %description gtk4-devel
 This package contains header files for GTK 4 based vte library.
